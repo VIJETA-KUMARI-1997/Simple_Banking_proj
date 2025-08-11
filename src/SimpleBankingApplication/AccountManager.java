@@ -1,11 +1,13 @@
 package SimpleBankingApplication;
 import java.math.BigDecimal;
+import java.security.NoSuchAlgorithmException;
 import java.sql.*;
 //import java.sql.Connection;
 //import java.sql.PreparedStatement;
 //import java.sql.ResultSet;
 //import java.sql.SQLException;
 import java.util.Scanner;
+import java.security.MessageDigest;
 
 public class AccountManager {
     private Connection connection;      //construtor take 2 things connection/scanner
@@ -118,7 +120,7 @@ public class AccountManager {
         String security_pin = scanner.nextLine();
         try {
             connection.setAutoCommit(false);
-            if(sender_account_number != 0 && receiver_account_number != 0) {
+            if (sender_account_number != 0 && receiver_account_number != 0) {
                 PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM Accounts WHERE account_number = ? AND security_pin = ?");
                 preparedStatement.setLong(1, sender_account_number);
                 preparedStatement.setString(2, security_pin);
@@ -159,13 +161,10 @@ public class AccountManager {
                 } else {
                     System.out.println("Invalid Security Pin");
                 }
-            }
-            else {
+            } else {
                 System.out.println("Invalid account number");
             }
-        }
-        catch(SQLException e)
-        {
+        } catch (SQLException e) {
             e.printStackTrace();
         }
 
@@ -200,9 +199,7 @@ public class AccountManager {
                             connection.commit();
                             connection.setAutoCommit(true);
                             return;
-                        }
-                        else
-                        {
+                        } else {
                             System.out.println("Transaction Failed");
                             connection.rollback();
                             connection.setAutoCommit(true);
@@ -221,8 +218,7 @@ public class AccountManager {
     }
 
 
-    public void getBalance (long account_number)
-    {
+    public void getBalance(long account_number) {
         scanner.nextLine();
         System.out.println("Enter Security Pin");
         String security_pin = scanner.nextLine();
@@ -239,6 +235,22 @@ public class AccountManager {
             }
         } catch (SQLException e) {
             e.printStackTrace();
+        }
+    }
+
+    public static String hashPassword1(String password)  {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] hashBytes = md.digest(password.getBytes());
+            StringBuilder sb = new StringBuilder();
+            for (byte b : hashBytes) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+
+        } catch (NoSuchAlgorithmException e) {
+
+            throw new RuntimeException(e);
         }
     }
 }

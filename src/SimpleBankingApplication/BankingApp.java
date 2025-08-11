@@ -3,7 +3,9 @@ import java.sql.*;
 import java.util.Scanner;
 import java.util.Scanner;
 import static java.lang.Class.forName;
-
+import java.io.Console;
+import  java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 public class BankingApp {
     private static final String url = "jdbc:mysql://localhost:3306/banking_system_db";
     private static final String  username= "root";

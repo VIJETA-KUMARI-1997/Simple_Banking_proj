@@ -16,8 +16,10 @@ public class Accounts {
 
     public long open_account(String email) {
         if (!account_exist(email)) {
-            String open_account_query = "INSERT INTO Accounts(account_number, full_name,email, balance, security_pin) VALUES(?,?,?,?,?)";
-//            scanner.nextLine();
+//            String open_account_query = "INSERT INTO Accounts(account_number, full_name,email, balance, security_pin) VALUES(?,?,?,?,?)";
+            String open_account_query = "INSERT INTO Accounts(account_number, email, balance, security_pin) VALUES(?,?,?,?)";
+
+            //            scanner.nextLine();
 //            System.out.println("Enter Full Name: ");
             String full_name = scanner.nextLine();
             System.out.println("Enter Initial amount: ");
